@@ -1,0 +1,83 @@
+<%
+const title = 'Dashboard'
+const activePage = 'dashboard'
+const body = `
+<div>
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-900">Dashboard</h2>
+    <p class="text-gray-500 mt-1">Selamat datang kembali, ${user.name}!</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-500 font-medium">Total Pengguna</p>
+          <p class="text-3xl font-bold text-gray-900 mt-1">${stats.totalUsers}</p>
+        </div>
+        <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-500 font-medium">Status Server</p>
+          <p class="text-3xl font-bold text-green-600 mt-1">Online</p>
+        </div>
+        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-500 font-medium">Provider</p>
+          <p class="text-xl font-bold text-gray-900 mt-1 capitalize">${user.provider}</p>
+        </div>
+        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pengguna Terbaru -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+      <h3 class="font-semibold text-gray-900">Pengguna Terbaru</h3>
+      <a href="/users" class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">Lihat semua</a>
+    </div>
+    <div class="divide-y divide-gray-50">
+      ${recentUsers.length === 0
+        ? '<p class="px-6 py-8 text-center text-gray-400 text-sm">Belum ada data pengguna. <a href="/users" class="text-indigo-600 hover:underline">Tambah pengguna</a></p>'
+        : recentUsers.map(u => `
+          <div class="px-6 py-4 flex items-center gap-4">
+            <div class="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-sm">
+              ${(u.name || u.email || '?').charAt(0).toUpperCase()}
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-medium text-gray-900">${u.name || '-'}</p>
+              <p class="text-xs text-gray-400">${u.email || '-'}</p>
+            </div>
+            <span class="text-xs px-2 py-1 rounded-full ${u.role === 'admin' ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-600'}">${u.role || 'user'}</span>
+          </div>
+        `).join('')
+      }
+    </div>
+  </div>
+</div>
+`
+%>
+<%- include('layout', { title, activePage, user, body }) %>

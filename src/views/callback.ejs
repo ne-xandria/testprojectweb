@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Memproses Login...</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="text-center">
+    <div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+    <p class="text-gray-600 font-medium">Memproses login...</p>
+  </div>
+
+  <script>
+    // Supabase mengirim token di URL hash setelah OAuth redirect
+    const hash = window.location.hash.substring(1)
+    const params = new URLSearchParams(hash)
+    const access_token = params.get('access_token')
+    const refresh_token = params.get('refresh_token')
+
+    if (access_token) {
+      fetch('/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ access_token, refresh_token })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          window.location.href = '/dashboard'
+        } else {
+          window.location.href = '/login?error=' + encodeURIComponent(data.error || 'Login gagal')
+        }
+      })
+      .catch(() => {
+        window.location.href = '/login?error=Terjadi+kesalahan+saat+login'
+      })
+    } else {
+      window.location.href = '/login?error=Token+tidak+ditemukan'
+    }
+  </script>
+</body>
+</html>
